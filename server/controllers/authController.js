@@ -45,10 +45,12 @@ export const register = async (req, res) => {
       delete businessData.password;
 
       // Queue Welcome Email
-      await emailQueue.add('welcome', {
-        type: 'welcome',
-        businessId: business._id.toString(),
-      });
+if (emailQueue) {
+  emailQueue.add('welcome', {
+    type: 'welcome',
+    // ...keep everything that's already here
+  }).catch(err => console.error('Welcome email not queued:', err.message));
+}
 
       res.status(201).json({
         token,
